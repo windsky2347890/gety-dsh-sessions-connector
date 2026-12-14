@@ -104,16 +104,21 @@ deno task build       # 只重建 dist/main.js 并写出 release/
 
 ## 发布
 
-`deno task package`（即 `node tools/package.mjs [--tag v0.1.0]`）产出：
+`deno task package`（即 `node tools/package.mjs [--tag v0.1.1]`）产出：
 
 - `release/manifest.json` —— 与仓库根 `manifest.json` **逐字节一致**
 - `release/<id>-<version>.zip` ——
   根目录即连接器目录（manifest、入口、图标、CHANGELOG、LICENSE、README），deflate
   压缩
 
-GitHub Release：新建 Release，tag 用版本号（`0.1.0` 或
-`v0.1.0`），把这两个文件当资产上传；Gety 安装时只下载 `manifest.json`
+GitHub Release：新建 Release，tag 用版本号（`0.1.1` 或
+`v0.1.1`），把这两个文件当资产上传；Gety 安装时只下载 `manifest.json`
 预览权限，确认后再下代码包并校验两者一致。
+
+已发布：
+
+- npm：`gety-dsh-sessions-connector`
+- GitHub：<https://github.com/windsky2347890/gety-dsh-sessions-connector>
 
 `package.json` 由 `node tools/sync-manifest.mjs` 从 `manifest.json` 生成（`gety`
 字段是完整 manifest，`gety.version === version`），`deno task verify`
@@ -122,6 +127,20 @@ GitHub Release：新建 Release，tag 用版本号（`0.1.0` 或
 许可：MIT（见 `LICENSE`），若要与官方连接器一致可换成 Apache-2.0。
 
 ## 安装与验证
+
+从已发布的渠道安装（普通用户）：
+
+```sh
+gety connector install --npm gety-dsh-sessions-connector --yes
+gety connector install --github windsky2347890/gety-dsh-sessions-connector --yes
+```
+
+也可以在 Gety 图形界面：**设置 → 连接器 → 安装连接器 → 从远程 安装**，选 GitHub
+或 npm 标签页填入上面的地址。GitHub Release 渠道升级时要
+`gety connector remove <id>` 再装新 Release；npm 渠道可以
+`gety connector outdated` / `gety connector update`。
+
+从本地文件夹安装（开发用，改代码后 poll 即时生效）：
 
 ```sh
 gety connector install "D:\Tools\Gety-connectors\dsh-sessions" --yes

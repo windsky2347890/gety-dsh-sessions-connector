@@ -1,6 +1,6 @@
 {
   "name": "gety-dsh-sessions-connector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Indexes DeepSeek Harness session logs from ~/.dsh/sessions as searchable markdown documents.",
   "license": "MIT",
   "homepage": "https://github.com/windsky2347890/gety-dsh-sessions-connector#readme",
@@ -15,7 +15,7 @@
   "gety": {
     "id": "qmasleepy-dsh-sessions",
     "name": "DSH Sessions",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "min_gety_app_version": "0.7.0",
     "sync_version": 10,
     "capabilities": [

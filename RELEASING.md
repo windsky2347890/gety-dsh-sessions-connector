@@ -7,13 +7,15 @@
 ## 现状（2026-12-15）
 
 - 连接器 id：`qmasleepy-dsh-sessions`（manifest `id`，发布后不改）
-- 版本：`0.1.0`，`sync_version: 10`
+- 版本：`0.1.1`（文档更新：README 增加 npm / GitHub 安装命令），`sync_version: 10`
 - GitHub 仓库：<https://github.com/windsky2347890/gety-dsh-sessions-connector>
-- GitHub Release：tag `v0.1.0`，资产 `manifest.json` +
-  `qmasleepy-dsh-sessions-0.1.0.zip`
-- npm 包：`gety-dsh-sessions-connector@0.1.0` （npm 页面会多出一个
+- GitHub Release：`v0.1.1`（上一版 `v0.1.0` 也在），资产 `manifest.json` +
+  `qmasleepy-dsh-sessions-<version>.zip`
+- npm 包：`gety-dsh-sessions-connector`，已发布到 `0.1.0`；`0.1.1` 是纯文档
+  更新，发不发不影响功能（要更新 npm 页面上的 README 就得发一次，需要 2FA，
+  见下）。（npm 页面会多出一个
   `0.0.0-stage`，那是 npm 的 “Temporary package placeholder for staged
-  publishing”，不用管，`latest` 是 0.1.0）
+  publishing”，不用管）
 
 ## 发新版的步骤（二选一或两个都发）
 

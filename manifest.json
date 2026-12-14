@@ -1,7 +1,7 @@
 {
   "id": "qmasleepy-dsh-sessions",
   "name": "DSH Sessions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_gety_app_version": "0.7.0",
   "sync_version": 10,
   "capabilities": [

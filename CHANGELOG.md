@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+- Documentation only: README now documents installing from npm
+  (`gety connector install --npm gety-dsh-sessions-connector`) and from the
+  GitHub Release
+  (`gety connector install --github
+  windsky2347890/gety-dsh-sessions-connector`),
+  plus the Gety UI path, before the local-folder developer instructions.
+- No connector code, manifest schema, index content or `sync_version` changed
+  (`sync_version` stays 10); no index rebuild is required.
+
 ## 0.1.0
 
 - First release (publishable form).
