@@ -7,15 +7,14 @@
 ## 现状（2026-12-15）
 
 - 连接器 id：`qmasleepy-dsh-sessions`（manifest `id`，发布后不改）
-- 版本：`0.1.1`（文档更新：README 增加 npm / GitHub 安装命令），`sync_version: 10`
+- 版本：`0.1.1`（文档更新：README 增加 npm / GitHub
+  安装命令），`sync_version: 10`
 - GitHub 仓库：<https://github.com/windsky2347890/gety-dsh-sessions-connector>
 - GitHub Release：`v0.1.1`（上一版 `v0.1.0` 也在），资产 `manifest.json` +
   `qmasleepy-dsh-sessions-<version>.zip`
-- npm 包：`gety-dsh-sessions-connector`，已发布到 `0.1.0`；`0.1.1` 是纯文档
-  更新，发不发不影响功能（要更新 npm 页面上的 README 就得发一次，需要 2FA，
-  见下）。（npm 页面会多出一个
-  `0.0.0-stage`，那是 npm 的 “Temporary package placeholder for staged
-  publishing”，不用管）
+- npm 包：`gety-dsh-sessions-connector`，已发布到 `0.1.1`（`latest`）； npm
+  页面会多出一个 `0.0.0-stage`，那是 npm 的 “Temporary package placeholder for
+  staged publishing”，不用管）
 
 ## 发新版的步骤（二选一或两个都发）
 
@@ -70,6 +69,21 @@ npm publish                        # 已被 token 授权时不用 --otp
 用 token 时不要把它写进命令历史：在 npm 页面点 Copy → 剪贴板 → PowerShell 里
 `$tok = (Get-Clipboard -Raw).Trim()`，再
 `npm publish --//registry.npmjs.org/:_authToken=$tok`，之后清剪贴板、删 token。
+
+**本账号的实际 2FA（2026-12-15 实测）**：npm 账号当前登记的是 **1 个安全密钥
+（security key / passkey）**，没有 Authenticator App
+TOTP（`Manage Two-Factor
+Authentication` 页只有 Security Keys + Recovery
+Codes）。因此：
+
+- `npm publish` 走浏览器授权（打印 `https://www.npmjs.com/auth/cli/<id>`， 按
+  Enter），本机 npm 12.0.2 实测报
+  `E404 GET /-/v1/done?authId=… not found`，浏览器里点了 Use security key
+  也没成功。
+- 可行的办法就是上面第 2 条：建一个 **Bypass 2FA 的 Granular Access Token**
+  （生成 token 本身不需要安全密钥），拿它 `npm publish`，发完删掉。
+- 若以后改用 Authenticator App，需要先在 npmjs.com 账户里添加该 2FA 方式；
+  只登记安全密钥时没有 6 位 OTP 可用。
 
 > npm 已宣布：**2027-01 起 Bypass 2FA token
 > 不能再直接发布**（只能用于读取/暂存）。 长期方案是给账号开 Authenticator App
