@@ -101,16 +101,29 @@ gety connector install --npm gety-dsh-sessions-connector --dry-run
 
 ## 本机装的是哪一版？
 
-- 本机当前是**本地文件夹 linked
+- 本机现在是 **npm 安装的 0.1.1**
+  （`gety connector install --npm gety-dsh-sessions-connector@0.1.1 --yes`，
+  安装 id `qmasleepy_dsh_sessions_01a275f7eb177f20bcad4ec8b0269ac9`， origin
+  `npm`，digest `sha256:509a9946…`；自动同步后约 4,414 篇文档）。
+  改本地代码不会影响它，要 `npm publish` 新版本再 `gety connector update`。
+- 开发时也可以切回**本地文件夹 linked
   安装**（`gety connector install
   D:\Tools\Gety-connectors\dsh-sessions --yes`）：改代码后
-  poll 立刻生效，适合继续开发。
-- npm / GitHub Release 安装的是 Gety 自己保存的副本，改本地代码不影响它，要重新
-  `npm publish` + 用户侧 `gety connector update` 才换。
-- 两者同 `id`，同时只能装一个。改成 npm 安装要
-  `gety connector remove qmasleepy_dsh_sessions_01a26f3bbdb575139215c35a5a3f4695`
-  → `gety connector install --npm gety-dsh-sessions-connector` →
-  `gety connector rebuild <id>` （会重建约 4 400 篇的索引，约 10 分钟）。
+  poll 立刻生效。 两者同 `id`，同时只能装一个：先
+  `gety connector remove <旧 id>` 再装另一个。
+
+## 精选列表（社区标签页）
+
+- 已在 [gety-ai/gety-connectors](https://github.com/gety-ai/gety-connectors) 提
+  PR：[#20](https://github.com/gety-ai/gety-connectors/pull/20)， 新增
+  `community/qmasleepy-dsh-sessions.json`：
+  `{"package":"gety-dsh-sessions-connector","version":"0.1.1","author":{"github":"windsky2347890"}}`
+  （`deno fmt` + `deno task community:check` 通过）。
+- 精选列表只列出登记的那个精确版本；要上架新版本，得改这个 json 里的 `version`
+  再提 PR（先发布 npm 新版本）。下架就是删掉这个 json 提 PR。
+- 社区登记会重跑检查脚本（包存在、`gety.id` 与文件名一致、版本一致、icon
+  可转换、GitHub 用户存在）；改完自己先在 gety-connectors 仓库跑
+  `deno task community:check`（设 `GITHUB_TOKEN` 可避免 GitHub API 限流）。
 
 ## 发布渠道差异
 
