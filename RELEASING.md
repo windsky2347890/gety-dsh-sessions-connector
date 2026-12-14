@@ -1,0 +1,105 @@
+# 发布与更新备忘（DSH Sessions 连接器）
+
+> 这份文件不进 npm tarball、也不进 GitHub Release 的 zip（发布时只用
+> `manifest.json` 的 entry/icon 和 README/CHANGELOG/LICENSE）。它只留在仓库里，
+> 给以后的自己照做。
+
+## 现状（2026-12-15）
+
+- 连接器 id：`qmasleepy-dsh-sessions`（manifest `id`，发布后不改）
+- 版本：`0.1.0`，`sync_version: 10`
+- GitHub 仓库：<https://github.com/windsky2347890/gety-dsh-sessions-connector>
+- GitHub Release：tag `v0.1.0`，资产 `manifest.json` +
+  `qmasleepy-dsh-sessions-0.1.0.zip`
+- npm 包：`gety-dsh-sessions-connector@0.1.0` （npm 页面会多出一个
+  `0.0.0-stage`，那是 npm 的 “Temporary package placeholder for staged
+  publishing”，不用管，`latest` 是 0.1.0）
+
+## 发新版的步骤（二选一或两个都发）
+
+### 0. 改版本 + 验证
+
+```powershell
+cd D:\Tools\Gety-connectors\dsh-sessions
+# 1) 改 manifest.json 的 "version"（如 0.1.1）；改了输出形状时同时 "sync_version" +1
+node tools/sync-manifest.mjs     # 把版本与 gety 字段同步进 package.json
+deno task verify                 # 31 tests + fmt/lint/check + 打包出 release/
+```
+
+`verify` 会重写 `release/manifest.json` 和 `release/<id>-<version>.zip`。
+
+### 1. GitHub Release
+
+```powershell
+git add -A
+git commit -m "dsh-sessions connector 0.1.1"
+git push
+git tag v0.1.1 && git push origin v0.1.1       # 或直接在 Release 页面新建 tag
+```
+
+在 GitHub 仓库 → Releases → Draft a new release：tag 用 `v0.1.1`（或 `0.1.1`），
+把 **`release/manifest.json`** 与 **`release/qmasleepy-dsh-sessions-0.1.1.zip`**
+拖进附件，Publish。
+
+**注意**：GitHub Release 渠道升级时，Gety 不会自动更新——用户要
+`gety connector remove <id>` 再装新 Release。想要可升级就用 npm 渠道。
+
+### 2. npm
+
+npm 发布现在必须满足其一：
+
+- **账号开启 Authenticator App 2FA**（npmjs.com → Account → Two-Factor
+  Authentication）：之后 `npm publish --otp=<6 位码>`。
+- **Granular Access Token 勾 Bypass 2FA**（上次用的办法）：
+  1. npmjs.com → Access Tokens → Generate New Token → Granular Access Token
+  2. 名字随意（如 `gety-dsh-sessions-connector publish`），勾 **Bypass
+     two-factor authentication (2FA)**
+  3. Packages and scopes：**Read and write (publish and stage)** → All
+     packages（新包发布前没法只选包名，只能 All packages）
+  4. 有效期默认 7 天（写权限最多 90 天）
+  5. 生成后立刻发布，**发完把 token 删掉**：
+
+```powershell
+npm login                          # 浏览器授权（登录时邮箱那个一次性码只用于登录）
+npm publish                        # 已被 token 授权时不用 --otp
+# 或：npm publish --otp=<6 位码>
+```
+
+用 token 时不要把它写进命令历史：在 npm 页面点 Copy → 剪贴板 → PowerShell 里
+`$tok = (Get-Clipboard -Raw).Trim()`，再
+`npm publish --//registry.npmjs.org/:_authToken=$tok`，之后清剪贴板、删 token。
+
+> npm 已宣布：**2027-01 起 Bypass 2FA token
+> 不能再直接发布**（只能用于读取/暂存）。 长期方案是给账号开 Authenticator App
+> 2FA，或改用 Trusted Publishing（OIDC）。
+
+### 3. 发布后校验
+
+```powershell
+npm view gety-dsh-sessions-connector version dist.tarball
+# 下载 tarball 解包，核对 manifest.json / dist/main.js 的 SHA256 与本地一致
+gety connector install --npm gety-dsh-sessions-connector --dry-run
+```
+
+最后一条若报 `already_installed`，是因为本机装着同 id 的连接器（见下）。
+
+## 本机装的是哪一版？
+
+- 本机当前是**本地文件夹 linked
+  安装**（`gety connector install
+  D:\Tools\Gety-connectors\dsh-sessions --yes`）：改代码后
+  poll 立刻生效，适合继续开发。
+- npm / GitHub Release 安装的是 Gety 自己保存的副本，改本地代码不影响它，要重新
+  `npm publish` + 用户侧 `gety connector update` 才换。
+- 两者同 `id`，同时只能装一个。改成 npm 安装要
+  `gety connector remove qmasleepy_dsh_sessions_01a26f3bbdb575139215c35a5a3f4695`
+  → `gety connector install --npm gety-dsh-sessions-connector` →
+  `gety connector rebuild <id>` （会重建约 4 400 篇的索引，约 10 分钟）。
+
+## 发布渠道差异
+
+|          | npm                                                        | GitHub Release                                                        |
+| -------- | ---------------------------------------------------------- | --------------------------------------------------------------------- |
+| 安装     | `gety connector install --npm gety-dsh-sessions-connector` | `gety connector install --github <owner>/gety-dsh-sessions-connector` |
+| 升级     | Gety 检查新版本，可 `gety connector outdated` / `update`   | 用户删掉旧连接器再装新 Release                                        |
+| 账号门槛 | npm 账号 + 2FA（见上）                                     | GitHub 仓库即可                                                       |
