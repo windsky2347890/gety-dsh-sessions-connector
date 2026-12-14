@@ -1,0 +1,68 @@
+{
+  "name": "gety-dsh-sessions-connector",
+  "version": "0.1.0",
+  "description": "Indexes DeepSeek Harness session logs from ~/.dsh/sessions as searchable markdown documents.",
+  "license": "MIT",
+  "homepage": "https://github.com/windsky2347890/gety-dsh-sessions-connector#readme",
+  "files": [
+    "manifest.json",
+    "dist/main.js",
+    "assets/icon.svg",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "gety": {
+    "id": "qmasleepy-dsh-sessions",
+    "name": "DSH Sessions",
+    "version": "0.1.0",
+    "min_gety_app_version": "0.7.0",
+    "sync_version": 10,
+    "capabilities": [
+      "data-source"
+    ],
+    "entry": "dist/main.js",
+    "icon": "assets/icon.svg",
+    "description": "Indexes DeepSeek Harness session logs from ~/.dsh/sessions as searchable markdown documents.",
+    "author": {
+      "name": "QMasleepy"
+    },
+    "schedule": {
+      "strategy": "interval",
+      "interval_seconds": 1800
+    },
+    "permissions": {
+      "read": [
+        "~/.dsh/sessions"
+      ]
+    },
+    "config": {
+      "fields": [
+        {
+          "id": "redact_secrets",
+          "type": "checkbox",
+          "title": "Redact secrets",
+          "description": "Replace API keys, tokens and long hex strings with <redacted> before indexing.",
+          "default_value": true,
+          "required": true
+        }
+      ]
+    },
+    "doc_link": {
+      "kind": "url",
+      "field": "url"
+    }
+  },
+  "type": "module",
+  "dependencies": {
+    "fzstd": "^0.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "node tools/package.mjs",
+    "test": "deno test -A tests/",
+    "verify": "node tools/sync-manifest.mjs --check && deno fmt --check && deno lint && deno check src/main.ts tests/parse_test.ts && deno test -A tests/ && node tools/package.mjs"
+  }
+}

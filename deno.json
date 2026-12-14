@@ -1,0 +1,19 @@
+{
+  "imports": {
+    "@gety-ai/connector-sdk": "./vendor/gety-sdk/src/mod.ts",
+    "fzstd": "npm:fzstd@0.1.1"
+  },
+  "fmt": {
+    "exclude": ["dist/", "release/", "vendor/"]
+  },
+  "lint": {
+    "exclude": ["dist/", "release/", "vendor/"]
+  },
+  "tasks": {
+    "build": "node tools/package.mjs",
+    "test": "deno test -A tests/",
+    "package": "node tools/package.mjs",
+    "check": "deno check src/main.ts tests/parse_test.ts",
+    "verify": "node tools/sync-manifest.mjs --check && deno fmt --check && deno lint && deno check src/main.ts tests/parse_test.ts && deno test -A tests/ && node tools/package.mjs"
+  }
+}
