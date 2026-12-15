@@ -204,3 +204,7 @@ D:\Tools\Gety\deno.exe run --allow-read --allow-env dev/harness.mjs
   碎片、不是整段。
 - 单文件没有大小上限（整文件读入再解压）：实测最大 20.3 MiB，更大日志理论上会
   推高内存，未验证。
+- 会话如果放在 UNC 网络共享上，`metadata.url` 会生成 `file://server/share/...`；
+  Gety 按《连接器参考》会拒绝打开带主机名的 `file:` 链接（本地卷上的
+  `file:///C:/...` 正常）。这类文档仍可被搜索，真实路径还能在 `metadata.cwd`
+  里看到；当前语料都在本地卷，未触发。
