@@ -101,16 +101,19 @@ gety connector install --npm gety-dsh-sessions-connector --dry-run
 
 ## 本机装的是哪一版？
 
-- 本机现在是 **npm 安装的 0.1.1**
-  （`gety connector install --npm gety-dsh-sessions-connector@0.1.1 --yes`，
-  安装 id `qmasleepy_dsh_sessions_01a275f7eb177f20bcad4ec8b0269ac9`， origin
-  `npm`，digest `sha256:509a9946…`；自动同步后约 4,414 篇文档）。
-  改本地代码不会影响它，要 `npm publish` 新版本再 `gety connector update`。
-- 开发时也可以切回**本地文件夹 linked
-  安装**（`gety connector install
-  D:\Tools\Gety-connectors\dsh-sessions --yes`）：改代码后
-  poll 立刻生效。 两者同 `id`，同时只能装一个：先
-  `gety connector remove <旧 id>` 再装另一个。
+- 本机现在是**本地文件夹 linked 安装**（改代码后 poll 立刻生效）：
+  `gety connector install D:\Tools\Gety-connectors\dsh-sessions --yes`， 安装 id
+  `qmasleepy_dsh_sessions_01a277afee417c13a9ba4216bffb9031`， version
+  0.1.1，origin `local_folder`，约 4,417 篇文档。改完源码记得
+  `deno task build`（或 `deno task verify`）刷新 `dist/main.js`，再
+  `gety connector poll <id>`。
+- npm
+  安装版（`gety connector install --npm gety-dsh-sessions-connector@0.1.1
+  --yes`，origin
+  `npm`，digest `sha256:509a9946…`）已经验证可用；改本地代码
+  不影响它，公开用户要 `npm publish` 新版本再 `gety connector update`。
+- 两者同 `id`（`type_key` 相同），同时只能装一个：先
+  `gety connector remove <旧 id>` 再装另一个（安装 id 每次会变）。
 
 ## 精选列表（社区标签页）
 
